@@ -4,7 +4,7 @@
 // This file is SDK-managed. Customizations go in virtual hook overrides.
 // Running 'rexglue migrate' will overwrite this file.
 
-#include "generated/gh6_config.h"
+#include "generated/gh6_init.h"
 #include "generated/gh6_init.h"
 
 #include <rex/rex_app.h>
@@ -85,8 +85,7 @@ class Gh6App : public rex::ReXApp {
     REXCVAR_SET(log_file, std::string("gh6.log"));
     REXCVAR_SET(log_level, std::string("info"));
     return std::unique_ptr<Gh6App>(new Gh6App(ctx, "gh6",
-        {PPC_CODE_BASE, PPC_CODE_SIZE, PPC_IMAGE_BASE,
-         PPC_IMAGE_SIZE, PPCFuncMappings}));
+        {REX_CODE_BASE, REX_CODE_SIZE, REX_IMAGE_BASE, REX_IMAGE_SIZE, PPCFuncMappings}));
   }
 
   void OnPostSetup() override {
